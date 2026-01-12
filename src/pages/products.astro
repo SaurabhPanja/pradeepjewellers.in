@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const products = [
+  { name: 'Bridal Necklace Set', desc: 'Customizable in 22K/18K with your diamond preference.' },
+  { name: 'Temple Bangles', desc: 'Intricate carving with antique or glossy finish.' },
+  { name: 'Solitaire Ring', desc: 'Natural or lab diamonds, sized to perfection.' },
+  { name: 'Designer Earrings', desc: 'Lightweight or heavy-set, crafted to your reference photo.' },
+  { name: 'Mangalsutra', desc: 'Modern or traditional, choose chain length and bead pattern.' },
+  { name: 'Bracelet', desc: 'Personalized clasp, length, and engraving options.' },
+];
+---
+
+<BaseLayout
+  title="Products"
+  description="Explore jewellery categories and request quotes for similar designs."
+>
+  <section class="hero">
+    <p class="pill">Showcase</p>
+    <h1>Products & categories</h1>
+    <p class="muted">Placeholders shown. Share your design to get an accurate quote.</p>
+  </section>
+
+  <section class="section grid grid-cols-3">
+    {products.map((item) => (
+      <div class="card">
+        <div style="height:160px; border:1px dashed var(--border); border-radius:12px; background:rgba(255,255,255,0.03); display:flex; align-items:center; justify-content:center; margin-bottom:0.9rem;">
+          <span class="muted">{item.name} photo placeholder</span>
+        </div>
+        <h3>{item.name}</h3>
+        <p class="muted">{item.desc}</p>
+        <a class="button btn-outline btn-full" href="/get-quote">Get Quote for Similar Design</a>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

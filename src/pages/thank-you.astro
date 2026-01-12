@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/siteConfig';
+---
+
+<BaseLayout
+  title="Thank You"
+  description="We received your quote request. Send your details on WhatsApp for the fastest follow-up."
+>
+  <section class="section card">
+    <p class="pill">Submitted</p>
+    <h1>Thank you! We’ve received your request.</h1>
+    <p class="muted">For the fastest response, tap the WhatsApp button below. We’ll also reach out using your preferred contact method.</p>
+    <div class="inline-links" style="margin: 1rem 0;">
+      <a
+        id="whatsappShare"
+        class="button btn-primary"
+        href={`${siteConfig.whatsapp}?text=${encodeURIComponent('Hi Pradeep Jewellers, I just submitted the quote form. Please review and share the estimate.')}`}
+      >
+        Send on WhatsApp
+      </a>
+      <a class="button btn-secondary" href={`tel:${siteConfig.phoneDial}`}>Call {siteConfig.phone}</a>
+    </div>
+    <div class="card" id="summaryCard">
+      <h3>Summary</h3>
+      <p class="muted" id="summaryText">Loading your details...</p>
+    </div>
+    <div style="margin-top:1rem;">
+      <p>{siteConfig.businessName}</p>
+      <p class="muted">{siteConfig.address}</p>
+      <p class="muted">Hours: {siteConfig.hours}</p>
+    </div>
+  </section>
+
+  <script>
+    const storageKey = 'pj-quote-details';
+    const dataRaw = localStorage.getItem(storageKey);
+    const summaryEl = document.getElementById('summaryText');
+    const whatsappLink = document.getElementById('whatsappShare');
+
+    const buildMessage = (details) => {
+      return `Hi Pradeep Jewellers, I submitted the quote form.\nName: ${details.name || 'N/A'}\nCategory: ${
+        details.category || 'N/A'
+      }\nMetal/Purity: ${details.metal || ''} ${details.purity || ''}\nApprox weight: ${
+        details.weight || 'N/A'
+      }\nBudget: ${details.budget || 'N/A'}\nTimeline: ${details.timeline || 'N/A'}`;
+    };
+
+    if (dataRaw) {
+      try {
+        const parsed = JSON.parse(dataRaw);
+        const message = buildMessage(parsed);
+        if (summaryEl) summaryEl.textContent = message.replace(/\\n/g, ' • ');
+        if (whatsappLink) {
+          whatsappLink.setAttribute('href', `${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`);
+        }
+      } catch (err) {
+        console.warn('Could not parse stored quote', err);
+        if (summaryEl) summaryEl.textContent = 'Thanks for your submission. Tap WhatsApp to share details.';
+      }
+    } else {
+      if (summaryEl) summaryEl.textContent = 'Thanks for your submission. Tap WhatsApp to share details.';
+    }
+  </script>
+</BaseLayout>

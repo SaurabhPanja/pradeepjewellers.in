@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../config/siteConfig';
+
+interface Props {
+  title: string;
+  description?: string;
+  page?: string;
+}
+
+const { title, description, page } = Astro.props as Props;
+const { businessName, meta } = siteConfig;
+const pageTitle = title ? `${title} | ${businessName}` : businessName;
+const pageDescription = description || meta.description;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="keywords" content={siteConfig.meta.keywords} />
+
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${siteConfig.siteUrl}${Astro.url?.pathname ?? ''}`} />
+    <meta property="og:site_name" content={businessName} />
+    <meta property="og:image" content="/favicon.svg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
+    <script type="application/ld+json">
+      {JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'JewelryStore',
+        name: siteConfig.businessName,
+        image: `${siteConfig.siteUrl}/favicon.svg`,
+        telephone: siteConfig.phone,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Santh Bazzar, Amdavadi Bazar Road',
+          addressLocality: 'Nadiad',
+          addressRegion: 'Gujarat',
+          postalCode: '387001',
+          addressCountry: 'IN',
+        },
+        url: siteConfig.siteUrl,
+        sameAs: [siteConfig.instagram, siteConfig.facebook],
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: '22.693',
+          longitude: '72.863',
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            opens: '10:00',
+            closes: '20:00',
+          },
+        ],
+        priceRange: '$$$',
+      })}
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="/" class="logo">
+          {businessName}
+          <div class="tagline">Custom Gold · Diamond · Silver</div>
+        </a>
+        <nav class="nav-links">
+          <a href="/get-quote" class={page === 'quote' ? 'accent-text' : ''}>Get Quote</a>
+          <a href="/suvarna-vriddhi-yojana" class={page === 'scheme' ? 'accent-text' : ''}>Scheme</a>
+          <a href="/contact" class={page === 'contact' ? 'accent-text' : ''}>Contact</a>
+          <a class="button btn-secondary" href="/products">Products</a>
+          <a class="button btn-secondary" href="/craftsmanship">Craftsmanship</a>
+        </nav>
+        <div class="nav-links">
+          <a class="button btn-secondary" href={`tel:${siteConfig.phoneDial}`}>Call</a>
+          <a class="button btn-primary" href="/get-quote">Get Quote</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container"><slot /></main>
+
+    <section class="container cta-block">
+      <div class="split">
+        <div>
+          <p class="pill">Ready to start?</p>
+          <h2>Send a design & get an estimate</h2>
+          <p>Share your inspiration, metal choice, and timeline. We respond fastest on WhatsApp.</p>
+        </div>
+        <div class="inline-links">
+          <a class="button btn-primary" href="/get-quote">Get Quote</a>
+          <a class="button btn-outline" href={`${siteConfig.whatsapp}?text=${encodeURIComponent('Hi Pradeep Jewellers, I want a custom jewellery estimate.')}`}>WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>{businessName}</h3>
+          <p>{siteConfig.address}</p>
+          <p class="muted">{siteConfig.hours}</p>
+          <div class="inline-links">
+            <a class="button btn-secondary" href={`tel:${siteConfig.phoneDial}`}>Call</a>
+            <a class="button btn-outline" href={siteConfig.whatsapp}>WhatsApp</a>
+          </div>
+        </div>
+        <div>
+          <h4>Visit us</h4>
+          <div class="mini-map">
+            <iframe
+              src={siteConfig.map.embedSrc}
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <a class="button btn-secondary btn-full" href={siteConfig.map.directions} target="_blank" rel="noreferrer">Get Directions</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <div class="list-inline">
+            <a href={siteConfig.instagram} aria-label="Instagram">Instagram</a>
+            <a href={siteConfig.facebook} aria-label="Facebook">Facebook</a>
+          </div>
+          <p class="muted">Phone / WhatsApp: {siteConfig.phone}</p>
+          <a href="/privacy-policy" class="muted">Privacy Policy</a><br />
+          <a href="/terms" class="muted">Terms</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="sticky-mobile">
+      <a class="button btn-primary btn-full" href="/get-quote">Get Quote</a>
+      <a class="button btn-secondary btn-full" href={`${siteConfig.whatsapp}?text=${encodeURIComponent('Hi, I’d like a custom jewellery estimate.')}`}>WhatsApp</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const testimonials = [
+  'They recreated my heirloom necklace in 22K with modern finish.',
+  'WhatsApp responses were fast and transparent on pricing.',
+  'Ring sizing was perfect and delivered before the occasion.',
+  'Loved the antique polish on the bangles they crafted.',
+  'Shared a Pinterest design; they matched it beautifully.',
+  'Diamond quality and setting were clearly explained.',
+  'Repair and polish made my bracelet look brand new.',
+  'Fair estimate upfront with weight and purity clarity.',
+  'Friendly staff and clear updates during production.',
+  'Trusted them for bridal set; craftsmanship was excellent.',
+  'Flexible to adjust design details after first draft.',
+  'Value-for-money and on-time delivery.',
+];
+---
+
+<BaseLayout
+  title="Testimonials"
+  description="Customer feedback and reviews for Pradeep Jewellers."
+>
+  <section class="hero">
+    <p class="pill">Reviews</p>
+    <h1>What customers say</h1>
+  </section>
+
+  <section class="section grid grid-cols-3">
+    {testimonials.map((quote, idx) => (
+      <div class="card">
+        <h4>Customer {idx + 1}</h4>
+        <p>{quote}</p>
+        <a class="button btn-outline btn-full" href="/get-quote">Get Quote</a>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

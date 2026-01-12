@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/siteConfig';
+---
+
+<BaseLayout
+  title="Craftsmanship"
+  description="Our story and how we craft custom jewellery with skilled karigars in Nadiad."
+>
+  <section class="hero">
+    <p class="pill">Our Story</p>
+    <h1>Craftsmanship & trust</h1>
+    <p>From sketches to stone-setting, every step is handled by skilled karigars with attention to detail.</p>
+  </section>
+
+  <section class="section card">
+    <h2>How custom jewellery is made</h2>
+    <ol class="muted">
+      <li>Consult: Understand your design, budget, and timeline.</li>
+      <li>Specs lock: Metal, purity, weight, stones, finish, sizes.</li>
+      <li>Model & approval: 3D/hand sketch as needed.</li>
+      <li>Crafting: Casting, setting, polishing, quality checks.</li>
+      <li>Delivery: Final polish and secure packaging.</li>
+    </ol>
+    <div class="inline-links" style="margin-top:1rem;">
+      <a class="button btn-primary" href="/get-quote">Get Quote</a>
+      <a class="button btn-secondary" href={`${siteConfig.whatsapp}?text=${encodeURIComponent('I want to discuss a custom jewellery piece.')}`}>Chat on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="section grid grid-cols-3">
+    <div class="card">
+      <h3>Custom-first</h3>
+      <p class="muted">We start from your design and optimize for wear, comfort, and longevity.</p>
+    </div>
+    <div class="card">
+      <h3>Material clarity</h3>
+      <p class="muted">Purity, weight, stone grades, and finish are discussed before we start.</p>
+    </div>
+    <div class="card">
+      <h3>Aftercare</h3>
+      <p class="muted">Repair, resize, and polish support available.</p>
+    </div>
+  </section>
+</BaseLayout>

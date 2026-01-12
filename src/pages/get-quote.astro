@@ -1,0 +1,369 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/siteConfig';
+---
+
+<BaseLayout
+  title="Get Quote"
+  description="Upload jewellery designs, share specs, and get a fast estimate on WhatsApp from Pradeep Jewellers."
+  page="quote"
+>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="pill">Primary CTA</p>
+        <h1>Send your design. Get a precise estimate.</h1>
+        <p>Share photos, specs, and preferences so we can quote quickly and accurately. We follow up fastest on WhatsApp.</p>
+        <div class="inline-links" style="margin: 1rem 0;">
+          <a class="button btn-primary" href={`${siteConfig.whatsapp}?text=${encodeURIComponent('Hi, I’m sharing my design for a custom jewellery quote.')}`}>WhatsApp</a>
+          <a class="button btn-secondary" href={`tel:${siteConfig.phoneDial}`}>Call {siteConfig.phone}</a>
+        </div>
+        <ul class="muted">
+          <li>Include metal, purity, approximate weight, and budget.</li>
+          <li>Front/back/side photos help us price accurately.</li>
+          <li>We can craft in gold, silver, platinum, with natural or lab diamonds.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="badge">Netlify form</p>
+        <p class="muted">Uploads supported. Honeypot enabled. Redirect to Thank You page with WhatsApp follow-up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <h2>Quote request form</h2>
+      <form
+        id="quoteForm"
+        name="quote"
+        method="POST"
+        action="/thank-you"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        enctype="multipart/form-data"
+      >
+        <input type="hidden" name="form-name" value="quote" />
+        <p class="muted" style="display:none;">
+          <label>Don’t fill this out: <input name="bot-field" /></label>
+        </p>
+        <div class="form-grid">
+          <div>
+            <label for="fullName">Full Name *</label>
+            <input id="fullName" name="fullName" required />
+          </div>
+          <div>
+            <label for="mobile">Mobile Number *</label>
+            <input id="mobile" name="mobile" type="tel" required />
+          </div>
+          <div>
+            <label for="whatsappNumber">WhatsApp Number *</label>
+            <input id="whatsappNumber" name="whatsappNumber" type="tel" required />
+            <div class="input-row">
+              <input id="sameAsMobile" name="sameAsMobile" type="checkbox" />
+              <label for="sameAsMobile" style="margin:0;">Same as Mobile</label>
+            </div>
+          </div>
+          <div>
+            <label for="email">Email (optional)</label>
+            <input id="email" name="email" type="email" />
+          </div>
+          <div>
+            <label for="city">City *</label>
+            <input id="city" name="city" value="Nadiad" required />
+          </div>
+          <div>
+            <label for="contactMethod">Preferred contact</label>
+            <select id="contactMethod" name="contactMethod">
+              <option>WhatsApp</option>
+              <option>Call</option>
+              <option>Email</option>
+            </select>
+          </div>
+          <div>
+            <label for="bestTime">Best time to contact</label>
+            <select id="bestTime" name="bestTime">
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Request type</h3>
+          <div class="form-grid">
+            <div>
+              <label for="requestType">Request</label>
+              <select id="requestType" name="requestType">
+                <option>Make from design</option>
+                <option>Copy an existing piece</option>
+                <option>Modify design</option>
+                <option>Repair / Resize / Polish</option>
+              </select>
+            </div>
+            <div>
+              <label for="category">Jewellery category</label>
+              <select id="category" name="category">
+                <option>Ring</option>
+                <option>Earrings</option>
+                <option>Pendant</option>
+                <option>Chain</option>
+                <option>Necklace</option>
+                <option>Bangles</option>
+                <option>Bracelet</option>
+                <option>Mangalsutra</option>
+                <option>Nose pin</option>
+                <option>Anklet</option>
+                <option>Bridal set</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="quantity">Quantity</label>
+              <input id="quantity" name="quantity" type="number" value="1" min="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Upload design & references</h3>
+          <div class="form-grid">
+            <div>
+              <label for="designUpload">Upload design image(s) *</label>
+              <input id="designUpload" name="designUpload" type="file" accept="image/*" required multiple />
+            </div>
+            <div>
+              <label for="referenceVideo">Upload reference video (optional)</label>
+              <input id="referenceVideo" name="referenceVideo" type="file" accept="video/*" />
+            </div>
+            <div>
+              <label for="existingPhotos">Upload existing jewellery photos (optional)</label>
+              <input id="existingPhotos" name="existingPhotos" type="file" accept="image/*" multiple />
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Metal specs</h3>
+          <div class="form-grid">
+            <div>
+              <label for="metal">Metal</label>
+              <select id="metal" name="metal">
+                <option>Gold</option>
+                <option>Silver</option>
+                <option>Platinum</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="purity">If gold: purity</label>
+              <select id="purity" name="purity">
+                <option>22K</option>
+                <option>18K</option>
+                <option>14K</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div>
+              <label for="goldColor">Gold color</label>
+              <select id="goldColor" name="goldColor">
+                <option>Yellow</option>
+                <option>Rose</option>
+                <option>White</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div>
+              <label for="weight">Approx weight in grams (recommended)</label>
+              <input id="weight" name="weight" type="number" step="0.01" />
+            </div>
+            <div>
+              <label for="budget">Budget range</label>
+              <select id="budget" name="budget">
+                <option>Under ₹25k</option>
+                <option>₹25k–₹50k</option>
+                <option>₹50k–₹1L</option>
+                <option>₹1L–₹2L</option>
+                <option>₹2L+</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Diamonds / stones</h3>
+          <div class="form-grid">
+            <div>
+              <label for="includeDiamonds">Include diamonds?</label>
+              <select id="includeDiamonds" name="includeDiamonds">
+                <option>Yes</option>
+                <option>No</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div>
+              <label for="diamondType">Diamond type</label>
+              <select id="diamondType" name="diamondType">
+                <option>Natural</option>
+                <option>Lab</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div>
+              <label for="totalCarat">Total carat (if known)</label>
+              <input id="totalCarat" name="totalCarat" />
+            </div>
+            <div>
+              <label for="colorStone">Color stone type</label>
+              <select id="colorStone" name="colorStone">
+                <option>None</option>
+                <option>Ruby</option>
+                <option>Emerald</option>
+                <option>Sapphire</option>
+                <option>CZ</option>
+                <option>Moissanite</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="stoneDetails">Stone details (count/size/notes)</label>
+              <textarea id="stoneDetails" name="stoneDetails"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Size & fit</h3>
+          <div class="form-grid">
+            <div>
+              <label for="ringSize">Ring size</label>
+              <input id="ringSize" name="ringSize" />
+            </div>
+            <div>
+              <label for="bangleSize">Bangle size</label>
+              <input id="bangleSize" name="bangleSize" />
+            </div>
+            <div>
+              <label for="braceletSize">Bracelet size</label>
+              <input id="braceletSize" name="braceletSize" />
+            </div>
+            <div>
+              <label for="chainLength">Chain length</label>
+              <input id="chainLength" name="chainLength" />
+            </div>
+            <div>
+              <label for="necklaceLength">Necklace length</label>
+              <input id="necklaceLength" name="necklaceLength" />
+            </div>
+            <div>
+              <label for="fitNotes">Fit notes (tight/loose)</label>
+              <input id="fitNotes" name="fitNotes" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Finish & customization</h3>
+          <div class="form-grid">
+            <div>
+              <label for="finish">Finish</label>
+              <select id="finish" name="finish">
+                <option>Glossy</option>
+                <option>Matte</option>
+                <option>Antique</option>
+                <option>Rhodium</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div>
+              <label for="engraving">Engraving?</label>
+              <select id="engraving" name="engraving">
+                <option>No</option>
+                <option>Yes</option>
+              </select>
+            </div>
+            <div>
+              <label for="engravingText">Engraving text (if yes)</label>
+              <input id="engravingText" name="engravingText" />
+            </div>
+            <div>
+              <label for="additionalNotes">Additional notes</label>
+              <textarea id="additionalNotes" name="additionalNotes"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Timeline & occasion</h3>
+          <div class="form-grid">
+            <div>
+              <label for="timeline">Needed by</label>
+              <select id="timeline" name="timeline">
+                <option>3–5 days</option>
+                <option>1–2 weeks</option>
+                <option>2–4 weeks</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+            <div>
+              <label for="occasion">Occasion</label>
+              <select id="occasion" name="occasion">
+                <option>Wedding</option>
+                <option>Engagement</option>
+                <option>Anniversary</option>
+                <option>Gift</option>
+                <option>Daily wear</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-row" style="margin-top:1rem;">
+          <input id="consent" name="consent" type="checkbox" required />
+          <label for="consent" style="margin:0;">I agree to be contacted via WhatsApp/call for quotation.</label>
+        </div>
+
+        <button type="submit" class="button btn-primary">Submit & Get Estimate</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const storageKey = 'pj-quote-details';
+    const form = document.getElementById('quoteForm');
+    const mobileInput = document.getElementById('mobile');
+    const whatsappInput = document.getElementById('whatsappNumber');
+    const sameAsMobile = document.getElementById('sameAsMobile');
+
+    const syncWhatsApp = () => {
+      if (sameAsMobile && mobileInput && whatsappInput && sameAsMobile.checked) {
+        whatsappInput.value = mobileInput.value;
+      }
+    };
+
+    sameAsMobile?.addEventListener('change', syncWhatsApp);
+    mobileInput?.addEventListener('input', syncWhatsApp);
+
+    form?.addEventListener('submit', () => {
+      if (!form) return;
+      const data = new FormData(form);
+      const payload = {
+        name: data.get('fullName') || '',
+        category: data.get('category') || '',
+        metal: data.get('metal') || '',
+        purity: data.get('purity') || '',
+        weight: data.get('weight') || '',
+        budget: data.get('budget') || '',
+        timeline: data.get('timeline') || '',
+      };
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(payload));
+      } catch (err) {
+        console.warn('Could not store quote details', err);
+      }
+    });
+  </script>
+</BaseLayout>

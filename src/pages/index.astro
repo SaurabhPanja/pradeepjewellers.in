@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const categories = ['Rings', 'Earrings', 'Necklace Sets', 'Bangles', 'Mangalsutra', 'Bridal Sets'];
+const testimonials = [
+  { name: 'Priya S.', text: 'Shared a Pinterest photo and got a gorgeous mangalsutra made in 2 weeks. Responsive on WhatsApp.', meta: 'Custom mangalsutra · 22K' },
+  { name: 'Rohan M.', text: 'They matched my ring size perfectly and gave clarity on gold weight before production.', meta: 'Couple rings · 18K' },
+  { name: 'Hetal P.', text: 'Transparent pricing, quick estimate, and the craftsmanship is superb.', meta: 'Diamond earrings · 18K' },
+];
+---
+
+<BaseLayout
+  title="Custom Jewellery Made in Nadiad — Get an Estimate Fast"
+  description="Upload a design, share specs, and get a quick quotation on WhatsApp from Pradeep Jewellers."
+  page="home"
+>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="pill">Made-to-order in Nadiad</p>
+        <h1>Custom Jewellery Made in Nadiad — Get an Estimate Fast</h1>
+        <p>Our skilled karigars can create any design. Upload a photo or sketch, share specs, and get a quotation on WhatsApp.</p>
+        <div class="inline-links" style="margin: 1rem 0;">
+          <a class="button btn-primary" href="/get-quote">Get Quote</a>
+          <a class="button btn-secondary" href={`${siteConfig.whatsapp}?text=${encodeURIComponent('Hi, I want a quick custom jewellery estimate. Can we chat?')}`}>WhatsApp</a>
+        </div>
+        <div class="trust-bar">
+          <div class="trust-item">Custom Designs</div>
+          <div class="trust-item">Skilled Craftsmanship</div>
+          <div class="trust-item">Gold • Diamond • Silver</div>
+          <div class="trust-item">Quick Estimate on WhatsApp</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <h3>How it works</h3>
+        <ol class="muted">
+          <li>Upload your design or inspiration.</li>
+          <li>Share metal, purity, weight, size, and budget.</li>
+          <li>Get a fast estimate on WhatsApp or call.</li>
+        </ol>
+        <div class="card" style="margin-top: 1rem;">
+          <p class="badge">Lead Goal: Get Quote</p>
+          <p class="muted">Tap “Get Quote” to share photos and specs. We respond fastest on WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="split">
+      <div>
+        <p class="pill">Step-by-step</p>
+        <h2>Simple flow to your custom piece</h2>
+        <p>Upload design → Share specs → Get estimate. Clear pricing based on weight, purity, stones, and finish.</p>
+      </div>
+      <div class="grid grid-cols-3">
+        <div class="card">
+          <h4>1) Upload</h4>
+          <p>Design photos or sketches; add front/back if possible.</p>
+        </div>
+        <div class="card">
+          <h4>2) Share specs</h4>
+          <p>Metal, purity, weight, size, stones, finish, budget.</p>
+        </div>
+        <div class="card">
+          <h4>3) Get estimate</h4>
+          <p>We revert on WhatsApp with a tailored quotation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="pill">Categories</p>
+    <h2>Featured categories</h2>
+    <div class="grid grid-cols-3">
+      {categories.map((cat) => (
+        <div class="card">
+          <div style="height: 150px; background: rgba(255,255,255,0.05); border-radius: 12px; margin-bottom: 0.9rem; border: 1px dashed var(--border); display:flex; align-items:center; justify-content:center;">
+            <span class="muted">{cat} design placeholder</span>
+          </div>
+          <h4>{cat}</h4>
+          <p class="muted">Show us a similar design and we will craft it in your metal and purity.</p>
+          <a class="button btn-outline btn-full" href="/get-quote">Get Quote for Similar Design</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section card">
+    <div class="split">
+      <div>
+        <p class="pill">Savings Plan</p>
+        <h2>Suvarna Vriddhi Yojana</h2>
+        <p>Join 12+1 / 18+2 / 24+3 plans. Pay monthly, redeem with bonus month benefits for jewellery purchase.</p>
+      </div>
+      <div class="inline-links">
+        <a class="button btn-primary" href="/suvarna-vriddhi-yojana">View Plans</a>
+        <a class="button btn-secondary" href={`${siteConfig.whatsapp}?text=${encodeURIComponent('I want to know more about Suvarna Vriddhi Yojana plans.')}`}>Enquire on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="pill">Testimonials</p>
+    <h2>Loved by customers in Nadiad</h2>
+    <div class="grid grid-cols-3">
+      {testimonials.map((t) => (
+        <div class="card">
+          <h4>{t.name}</h4>
+          <p>{t.text}</p>
+          <p class="muted">{t.meta}</p>
+        </div>
+      ))}
+    </div>
+    <div style="margin-top: 1rem;">
+      <a class="button btn-outline" href="/testimonials">View all</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="split">
+      <div>
+        <p class="pill">Visit Store</p>
+        <h2>Pradeep Jewellers, Nadiad</h2>
+        <p>{siteConfig.address}</p>
+        <p class="muted">Hours: {siteConfig.hours}</p>
+        <div class="inline-links">
+          <a class="button btn-primary" href={siteConfig.map.directions} target="_blank" rel="noreferrer">Get Directions</a>
+          <a class="button btn-secondary" href={`tel:${siteConfig.phoneDial}`}>Call {siteConfig.phone}</a>
+        </div>
+      </div>
+      <div class="mini-map">
+        <iframe
+          src={siteConfig.map.embedSrc}
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section card">
+    <p class="pill">Follow us</p>
+    <h2>See new designs</h2>
+    <p>Follow for drops, bridal sets, bangles, rings, and custom orders.</p>
+    <div class="inline-links">
+      <a class="button btn-primary" href={siteConfig.instagram}>Instagram</a>
+      <a class="button btn-secondary" href={siteConfig.facebook}>Facebook</a>
+      <a class="button btn-outline" href="/get-quote">Get Quote</a>
+    </div>
+  </section>
+</BaseLayout>

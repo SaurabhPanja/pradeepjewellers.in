@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const plans = [
+  { name: '12 + 1', duration: '12 months', bonus: '1 month benefit', note: 'Pay 12, get 1 month benefit' },
+  { name: '18 + 2', duration: '18 months', bonus: '2 months benefit', note: 'Pay 18, get 2 months benefit' },
+  { name: '24 + 3', duration: '24 months', bonus: '3 months benefit', note: 'Pay 24, get 3 months benefit' },
+];
+const faqs = [
+  { q: 'How does the benefit work?', a: 'Pay fixed monthly installments. At redemption, the benefit month(s) are added to your balance for jewellery purchase.' },
+  { q: 'Can I change the monthly amount?', a: 'Pick an amount you can maintain. If you need to adjust, contact us on WhatsApp and we will guide you.' },
+  { q: 'When can I redeem?', a: 'After completing the plan duration, you can redeem the accumulated amount plus the bonus month benefit towards jewellery.' },
+];
+---
+
+<BaseLayout
+  title="Suvarna Vriddhi Yojana"
+  description="Join 12+1, 18+2, or 24+3 savings plans. Pay monthly and redeem with bonus months for jewellery purchase."
+  page="scheme"
+>
+  <section class="hero card">
+    <p class="pill">Savings Plan</p>
+    <h1>Suvarna Vriddhi Yojana</h1>
+    <p>Pay fixed monthly installments and enjoy bonus months at redemption. Use the accumulated value to buy jewellery of your choice.</p>
+    <div class="inline-links" style="margin:1rem 0;">
+      <a class="button btn-primary" href={`${siteConfig.whatsapp}?text=${encodeURIComponent('I want to join Suvarna Vriddhi Yojana. Please share details.')}`}>Enquire on WhatsApp</a>
+      <a class="button btn-secondary" href="/get-quote">Get Quote</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Plans at a glance</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Plan</th>
+          <th>Duration</th>
+          <th>Benefit months</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {plans.map((plan) => (
+          <tr>
+            <td>{plan.name}</td>
+            <td>{plan.duration}</td>
+            <td>{plan.bonus}</td>
+            <td>{plan.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section grid grid-cols-2">
+    <div class="card">
+      <h3>How it works</h3>
+      <ul class="muted">
+        <li>Select a plan and monthly installment.</li>
+        <li>Pay monthly for the chosen duration.</li>
+        <li>Redeem with the bonus month benefit on jewellery purchase.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Quick benefits</h3>
+      <ul class="muted">
+        <li>Flexible monthly amount.</li>
+        <li>Bonus months boost your jewellery budget.</li>
+        <li>Use for gold, diamond, or silver pieces.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Join / Enquire Form</h2>
+    <form
+      name="scheme-enquiry"
+      method="POST"
+      action="/thank-you"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+    >
+      <input type="hidden" name="form-name" value="scheme-enquiry" />
+      <p class="muted" style="display:none;">
+        <label>Don’t fill this out: <input name="bot-field" /></label>
+      </p>
+      <div class="form-grid">
+        <div>
+          <label for="schemeName">Name *</label>
+          <input id="schemeName" name="name" required />
+        </div>
+        <div>
+          <label for="schemeMobile">Mobile *</label>
+          <input id="schemeMobile" name="mobile" type="tel" required />
+        </div>
+        <div>
+          <label for="schemeWhatsapp">WhatsApp *</label>
+          <input id="schemeWhatsapp" name="whatsapp" type="tel" required />
+        </div>
+        <div>
+          <label for="schemePlan">Plan selection *</label>
+          <select id="schemePlan" name="plan" required>
+            <option value="">Select a plan</option>
+            {plans.map((p) => (
+              <option value={p.name}>{p.name}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label for="monthlyInstallment">Monthly installment amount *</label>
+          <input id="monthlyInstallment" name="monthlyInstallment" required />
+        </div>
+        <div>
+          <label for="startMonth">Preferred start month</label>
+          <input id="startMonth" name="startMonth" placeholder="e.g., February 2026" />
+        </div>
+        <div>
+          <label for="schemeNotes">Notes</label>
+          <textarea id="schemeNotes" name="notes"></textarea>
+        </div>
+        <div class="input-row">
+          <input id="schemeConsent" name="consent" type="checkbox" required />
+          <label for="schemeConsent" style="margin:0;">I agree to be contacted via WhatsApp/call for this scheme.</label>
+        </div>
+      </div>
+      <button type="submit" class="button btn-primary" style="margin-top:1rem;">Enquire Now</button>
+    </form>
+  </section>
+
+  <section class="section">
+    <h2>FAQ</h2>
+    <div class="grid grid-cols-2">
+      {faqs.map((item) => (
+        <div class="faq-item">
+          <strong>{item.q}</strong>
+          <p class="muted">{item.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

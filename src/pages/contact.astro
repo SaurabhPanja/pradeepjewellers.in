@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/siteConfig';
+---
+
+<BaseLayout
+  title="Contact / Visit Store"
+  description="Visit Pradeep Jewellers in Nadiad. Call, WhatsApp, or get directions."
+  page="contact"
+>
+  <section class="hero">
+    <p class="pill">Visit us</p>
+    <h1>Contact & Store</h1>
+    <p>{siteConfig.address}</p>
+    <p class="muted">Hours: {siteConfig.hours}</p>
+    <div class="inline-links" style="margin:1rem 0;">
+      <a class="button btn-primary" href={`tel:${siteConfig.phoneDial}`}>Call {siteConfig.phone}</a>
+      <a class="button btn-secondary" href={`${siteConfig.whatsapp}?text=${encodeURIComponent('Hi, I want a quick jewellery estimate.')}`}>WhatsApp</a>
+      <a class="button btn-outline" href={siteConfig.map.directions} target="_blank" rel="noreferrer">Get Directions</a>
+    </div>
+  </section>
+
+  <section class="section split">
+    <div class="card">
+      <h3>Store details</h3>
+      <p>{siteConfig.businessName}</p>
+      <p class="muted">{siteConfig.address}</p>
+      <p class="muted">Phone / WhatsApp: {siteConfig.phone}</p>
+      <p class="muted">Hours: {siteConfig.hours}</p>
+      <div class="inline-links">
+        <a class="button btn-primary" href="/get-quote">Get Quote</a>
+        <a class="button btn-secondary" href={siteConfig.map.directions} target="_blank" rel="noreferrer">Directions</a>
+      </div>
+    </div>
+    <div class="mini-map">
+      <iframe
+        src={siteConfig.map.embedSrc}
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h3>Social</h3>
+    <p>Follow for latest designs and offers.</p>
+    <div class="inline-links">
+      <a class="button btn-primary" href={siteConfig.instagram}>Instagram</a>
+      <a class="button btn-secondary" href={siteConfig.facebook}>Facebook</a>
+      <a class="button btn-outline" href="/get-quote">Get Quote</a>
+    </div>
+  </section>
+</BaseLayout>
